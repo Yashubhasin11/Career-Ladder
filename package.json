@@ -1,0 +1,19 @@
+{
+  "name": "career-ladder",
+  "version": "1.0.0",
+  "description": "Career Ladder is a PHP + Python prototype for AI job recommendations. It includes signup/login, user profile collection, ATS resume feedback, sample resume generation, skill testing, eligibility reporting, charts, job search, course recommendations, career path planning, course enrollment payment UI, and MongoDB-ready persistence.",
+  "main": "mongodb_schema.js",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "dependencies": {
+    "cors": "^2.8.6",
+    "express": "^5.2.1",
+    "mammoth": "^1.12.0",
+    "multer": "^2.1.1",
+    "pdf-parse": "^2.4.5"
+  }
+}

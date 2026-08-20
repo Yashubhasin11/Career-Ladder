@@ -1,0 +1,195 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Career Ladder</title>
+  <link rel="stylesheet" href="assets/styles.css">
+</head>
+<body>
+  <main id="app">
+    <section class="auth-screen view active" data-view="signup">
+      <div class="brand-panel">
+        <p class="eyebrow">AI job recommendation platform</p>
+        <h1>Career Ladder</h1>
+        <p>Build a stronger resume, test your skills, compare salary outcomes, and find job openings from one focused workspace.</p>
+      </div>
+
+      <form class="auth-card" id="signupForm">
+        <div class="form-title">
+          <h2>Create account</h2>
+          <p>Start with the basics so recommendations can be personalized.</p>
+        </div>
+        <label>Name <input name="name" type="text" required placeholder="Your full name"></label>
+        <label>Phone number <input name="phone" type="tel" required placeholder="+91 98765 43210"></label>
+        <label>Date of birth <input name="dob" type="date" required></label>
+        <button class="primary" type="submit">Sign up</button>
+        <button class="google" type="button" id="googleSignup">Continue with Google</button>
+        <p class="switch-line">Already have an account? <button type="button" id="loginShortcut">Login</button></p>
+      </form>
+
+      <form class="auth-card compact hidden" id="loginForm">
+        <div class="form-title">
+          <h2>Welcome back</h2>
+          <p>Use your phone number to continue.</p>
+        </div>
+        <label>Phone number <input name="loginPhone" type="tel" required placeholder="+91 98765 43210"></label>
+        <button class="primary" type="submit">Login</button>
+        <p class="switch-line">New here? <button type="button" id="signupShortcut">Create account</button></p>
+      </form>
+    </section>
+
+    <section class="workspace view" data-view="profile">
+      <nav class="topbar">
+        <strong>Career Ladder</strong>
+        <div>
+          <button data-nav="profile">Profile</button>
+          <button data-nav="courses">Recommended courses</button>
+          <button data-nav="jobs">Job search</button>
+        </div>
+      </nav>
+      <div class="page-grid">
+        <form class="panel" id="profileForm">
+          <h2>Your inputs</h2>
+          <label>Current education <input name="education" required placeholder="B.Tech Computer Science"></label>
+          <label>Skills <textarea name="skills" required placeholder="Python, SQL, Machine Learning, Excel"></textarea></label>
+          <label>Interest <input name="interest" required placeholder="Data Analyst, AI Engineer, Product Analyst"></label>
+          <label>Location <input name="location" required placeholder="Bengaluru, Remote, Delhi"></label>
+          <label>Salary expectation <input name="salary" required placeholder="8 LPA"></label>
+          <label>Upload resume (PDF / DOCX / TXT) <input name="resume" type="file" accept=".pdf,.doc,.docx,.txt"></label>
+          <button class="primary" type="submit">Save and continue</button>
+        </form>
+        <aside class="insight-band">
+          <h3>Recommendation engine</h3>
+          <p>The app parses your uploaded resume, extracts skills, tests your proficiency, and suggests roles, courses, salary range, companies, and openings.</p>
+          <div class="metric-row">
+            <span><b>ATS</b> resume parsing</span>
+            <span><b>ML</b> fit prediction</span>
+            <span><b>Live</b> job matching</span>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <section class="workspace view" data-view="resume">
+      <nav class="topbar">
+        <strong>Career Ladder</strong>
+        <div>
+          <button data-nav="profile">Profile</button>
+          <button data-nav="courses">Recommended courses</button>
+          <button data-nav="jobs">Job search</button>
+        </div>
+      </nav>
+      <div class="two-column">
+        <article class="panel">
+          <h2>ATS resume report</h2>
+          <div class="score-ring"><span id="atsScore">0</span><small>/100</small></div>
+          <p id="atsVerdict">Add your profile to generate ATS feedback.</p>
+          <div id="extractedSkillsContainer" style="margin: 16px 0;"></div>
+          <ul id="atsTips"></ul>
+          <button class="primary" id="startTest">Start skill test</button>
+        </article>
+        <article class="panel resume-sample">
+          <h2>Parsed / Sample Resume</h2>
+          <pre id="sampleResume"></pre>
+        </article>
+      </div>
+    </section>
+
+    <section class="workspace view" data-view="test">
+      <nav class="topbar">
+        <strong>Career Ladder</strong>
+        <div>
+          <button data-nav="profile">Profile</button>
+          <button data-nav="courses">Recommended courses</button>
+          <button data-nav="jobs">Job search</button>
+        </div>
+      </nav>
+      <form class="panel test-panel" id="skillTest">
+        <h2>Tailored Skill Test</h2>
+        <p style="color: var(--text-secondary); margin-bottom: 20px;">Questions are generated based on skills extracted from your resume & profile. Score 50% or higher to unlock direct job recommendations!</p>
+        <div id="questionList"></div>
+        <button class="primary" type="submit" style="margin-top: 24px;">Evaluate Skill Test</button>
+      </form>
+    </section>
+
+    <section class="workspace view" data-view="jobs">
+      <nav class="topbar">
+        <strong>Career Ladder</strong>
+        <div>
+          <button data-nav="profile">Profile</button>
+          <button data-nav="courses">Recommended courses</button>
+          <button data-nav="jobs">Job search</button>
+        </div>
+      </nav>
+      <div class="dashboard">
+        <div id="jobsAlertBanner" class="alert-banner alert-pass hidden"></div>
+        <article class="panel report-card">
+          <h2>Eligibility report</h2>
+          <p id="fitSummary">Complete the skill test to see your role fit.</p>
+          <div class="metric-row">
+            <span><b id="roleFit">0%</b> role fit</span>
+            <span><b id="incomeRange">-</b> expected income</span>
+            <span><b id="topCompany">-</b> top hiring company</span>
+          </div>
+        </article>
+        <article class="panel chart-panel">
+          <h3>Salary trend</h3>
+          <canvas id="salaryChart" width="560" height="260"></canvas>
+        </article>
+        <article class="panel chart-panel">
+          <h3>Hiring share</h3>
+          <canvas id="companyPie" width="360" height="260"></canvas>
+        </article>
+        <article class="panel search-panel">
+          <h3>Search openings</h3>
+          <div class="search-row">
+            <input id="jobSearch" placeholder="Search Data Analyst, AI Engineer, Python Developer">
+            <button class="primary" id="searchJobs">Search</button>
+          </div>
+          <div id="jobResults"></div>
+        </article>
+      </div>
+    </section>
+
+    <section class="workspace view" data-view="courses">
+      <nav class="topbar">
+        <strong>Career Ladder</strong>
+        <div>
+          <button data-nav="profile">Profile</button>
+          <button data-nav="courses">Recommended courses</button>
+          <button data-nav="jobs">Job search</button>
+        </div>
+      </nav>
+      <div class="dashboard">
+        <div id="coursesAlertBanner" class="alert-banner alert-fail hidden"></div>
+        <article class="panel report-card">
+          <h2>Recommended courses</h2>
+          <p id="courseContext">Courses are personalized from education, interest, and location.</p>
+          <div id="courseCards" class="course-grid"></div>
+        </article>
+        <article class="panel path-panel">
+          <h3>Career path</h3>
+          <div id="careerPath" class="path-track"></div>
+        </article>
+      </div>
+    </section>
+  </main>
+
+  <dialog id="paymentDialog">
+    <form method="dialog" class="payment-box">
+      <h3>Course enrollment</h3>
+      <p id="paymentCourse"></p>
+      <label>Card number <input placeholder="4242 4242 4242 4242"></label>
+      <label>UPI ID <input placeholder="name@bank"></label>
+      <button class="primary" value="paid">Pay and enroll</button>
+      <button value="cancel">Cancel</button>
+    </form>
+  </dialog>
+
+  <script>
+    window.CAREER_LADDER_API = "/api";
+  </script>
+  <script src="assets/app.js"></script>
+</body>
+</html>

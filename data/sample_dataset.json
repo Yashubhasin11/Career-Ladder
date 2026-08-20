@@ -1,0 +1,17 @@
+{
+  "jobs": [
+    { "role": "Data Analyst", "company": "Deloitte", "location": "Bengaluru", "salary": "8-13 LPA", "type": "Hybrid" },
+    { "role": "AI Engineer", "company": "Microsoft", "location": "Hyderabad", "salary": "18-28 LPA", "type": "On-site" },
+    { "role": "Python Developer", "company": "Razorpay", "location": "Remote", "salary": "10-18 LPA", "type": "Remote" },
+    { "role": "ML Intern", "company": "Zoho", "location": "Chennai", "salary": "4-7 LPA", "type": "On-site" },
+    { "role": "Business Analyst", "company": "Accenture", "location": "Pune", "salary": "7-12 LPA", "type": "Hybrid" },
+    { "role": "Data Scientist", "company": "Amazon", "location": "Bengaluru", "salary": "20-35 LPA", "type": "On-site" },
+    { "role": "Backend Engineer", "company": "Flipkart", "location": "Bengaluru", "salary": "15-25 LPA", "type": "Hybrid" }
+  ],
+  "courses": [
+    { "name": "AI Engineer Job Bootcamp", "institute": "Scaler Academy", "price": "₹12,999", "mode": "Online", "target": "AI Engineer" },
+    { "name": "Python + Portfolio Projects", "institute": "Coursera Professional Certificate", "price": "₹3,999", "mode": "Online", "target": "Python Developer" },
+    { "name": "Advanced Data Analytics", "institute": "Career Ladder Institute", "price": "₹8,499", "mode": "Hybrid", "target": "Data Analyst" },
+    { "name": "Deep Learning Specialization", "institute": "Coursera", "price": "₹4,500", "mode": "Online", "target": "AI Engineer" }
+  ]
+}
