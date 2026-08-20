@@ -10,9 +10,7 @@ const app = express();
 app.use(cors());
 app.use(express.json({ limit: '20mb' }));
 app.use(express.urlencoded({ extended: true, limit: '20mb' }));
-app.use(express.static(path.join(__dirname, '../public')));
 
-// Use memory storage for Vercel serverless compatibility (no disk write permissions)
 const upload = multer({ storage: multer.memoryStorage() });
 
 function getDataset() {
@@ -229,10 +227,6 @@ app.post('/api', async (req, res) => {
     } catch (err) {
         return res.status(500).json({ ok: false, error: err.message });
     }
-});
-
-app.get('*', (req, res) => {
-    res.sendFile(path.join(__dirname, '../public', 'index.html'));
 });
 
 module.exports = app;
